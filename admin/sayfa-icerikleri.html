@@ -16,10 +16,54 @@
   <main id="admin-main" class="agency-admin-main p-3 p-md-4" tabindex="-1" hidden>
     <div class="mb-4">
       <h1 class="h2 fw-bold">Sayfa İçerikleri</h1>
-      <p class="text-secondary mb-0" id="content-form-note">Site metinlerini ve iletişim bilgilerini düzenleyin. Sosyal medya bağlantıları isteğe bağlıdır.</p>
+      <p class="text-secondary mb-0" id="content-form-note">Site metinlerini ve iletişim bilgilerini düzenleyin. GitHub bağlantısı isteğe bağlıdır.</p>
     </div>
     <form data-content-form aria-describedby="content-form-note">
       <div class="row g-3">
+        <div class="col-xl-6">
+          <fieldset class="surface-card card shadow-sm h-100 p-3 p-md-4">
+            <legend class="h5 float-none w-auto mb-3">Ana Sayfa</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="home-title">Ana başlık</label>
+                <input class="form-control" id="home-title" name="home-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="home-summary">Ana açıklama</label>
+                <textarea class="form-control" id="home-summary" name="home-summary" required rows="3"></textarea>
+              </div>
+              <h2 class="h6 mt-4 mb-0">Çalışma Süreci</h2>
+              <div class="col-12">
+                <label class="form-label" for="home-process-title">Bölüm başlığı</label>
+                <input class="form-control" id="home-process-title" name="home-process-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="home-process-1-title">1. kart başlığı</label>
+                <input class="form-control" id="home-process-1-title" name="home-process-1-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="home-process-1-description">1. kart açıklaması</label>
+                <textarea class="form-control" id="home-process-1-description" name="home-process-1-description" required rows="2"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="home-process-2-title">2. kart başlığı</label>
+                <input class="form-control" id="home-process-2-title" name="home-process-2-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="home-process-2-description">2. kart açıklaması</label>
+                <textarea class="form-control" id="home-process-2-description" name="home-process-2-description" required rows="2"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="home-process-3-title">3. kart başlığı</label>
+                <input class="form-control" id="home-process-3-title" name="home-process-3-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="home-process-3-description">3. kart açıklaması</label>
+                <textarea class="form-control" id="home-process-3-description" name="home-process-3-description" required rows="2"></textarea>
+              </div>
+            </div>
+          </fieldset>
+        </div>
         <div class="col-xl-6">
           <fieldset class="surface-card card shadow-sm h-100 p-3 p-md-4">
             <legend class="h5 float-none w-auto mb-3">Hakkımızda</legend>
@@ -33,8 +77,74 @@
                 <textarea class="form-control" id="about-summary" name="about-summary" rows="3" required></textarea>
               </div>
               <div class="col-12">
+                <label class="form-label" for="about-story-title">Kurumsal içerik başlığı</label>
+                <input class="form-control" id="about-story-title" name="about-story-title" required type="text">
+              </div>
+              <div class="col-12">
                 <label class="form-label" for="about-content">Kurumsal içerik</label>
                 <textarea class="form-control" id="about-content" name="about-content" rows="5" required></textarea>
+              </div>
+              <h2 class="h6 mt-4 mb-0">Yaklaşım Kartları</h2>
+              <div class="col-12">
+                <label class="form-label" for="about-process-title">Bölüm başlığı</label>
+                <input class="form-control" id="about-process-title" name="about-process-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-process-1-title">1. kart başlığı</label>
+                <input class="form-control" id="about-process-1-title" name="about-process-1-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-process-1-description">1. kart açıklaması</label>
+                <textarea class="form-control" id="about-process-1-description" name="about-process-1-description" required rows="2"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-process-2-title">2. kart başlığı</label>
+                <input class="form-control" id="about-process-2-title" name="about-process-2-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-process-2-description">2. kart açıklaması</label>
+                <textarea class="form-control" id="about-process-2-description" name="about-process-2-description" required rows="2"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-process-3-title">3. kart başlığı</label>
+                <input class="form-control" id="about-process-3-title" name="about-process-3-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-process-3-description">3. kart açıklaması</label>
+                <textarea class="form-control" id="about-process-3-description" name="about-process-3-description" required rows="2"></textarea>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="col-xl-6">
+          <fieldset class="surface-card card shadow-sm h-100 p-3 p-md-4">
+            <legend class="h5 float-none w-auto mb-3">Hakkımızda Değerler ve Uzmanlık</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="about-values-title">Değerler başlığı</label>
+                <input class="form-control" id="about-values-title" name="about-values-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-values-intro">Değerler açıklaması</label>
+                <textarea class="form-control" id="about-values-intro" name="about-values-intro" required rows="2"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-values">Değerler listesi</label>
+                <textarea class="form-control" id="about-values" name="about-values" aria-describedby="about-values-note" required rows="4"></textarea>
+                <p class="form-text mb-0" id="about-values-note">Her satıra “Değer adı | Açıklama” yazın.</p>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-expertise-title">Uzmanlık başlığı</label>
+                <input class="form-control" id="about-expertise-title" name="about-expertise-title" required type="text">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-expertise-intro">Uzmanlık açıklaması</label>
+                <textarea class="form-control" id="about-expertise-intro" name="about-expertise-intro" required rows="2"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="about-expertise">Uzmanlık listesi</label>
+                <textarea class="form-control" id="about-expertise" name="about-expertise" aria-describedby="about-expertise-note" required rows="5"></textarea>
+                <p class="form-text mb-0" id="about-expertise-note">Her satıra bir uzmanlık alanı yazın.</p>
               </div>
             </div>
           </fieldset>
@@ -76,12 +186,8 @@
                 <input class="form-control" id="email" name="email" type="email" required>
               </div>
               <div class="col-12 col-sm-6">
-                <label class="form-label" for="linkedin">LinkedIn</label>
-                <input class="form-control" id="linkedin" name="linkedin" type="url">
-              </div>
-              <div class="col-12 col-sm-6">
-                <label class="form-label" for="instagram">Instagram</label>
-                <input class="form-control" id="instagram" name="instagram" type="url">
+                <label class="form-label" for="linkedin">Tasarımcının LinkedIn profili</label>
+                <input class="form-control" id="linkedin" name="linkedin" type="url" required>
               </div>
               <div class="col-12 col-sm-6">
                 <label class="form-label" for="github">GitHub</label>

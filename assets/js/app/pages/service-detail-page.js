@@ -20,7 +20,7 @@ if (!root) {
   const image = resolveServiceImage(service);
   root.innerHTML = `
     <nav aria-label="Sayfa yolu"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li><li class="breadcrumb-item"><a href="hizmetler.html">Hizmetler</a></li><li class="breadcrumb-item active" aria-current="page">${escapeHtml(service.title)}</li></ol></nav>
-    <div class="row gx-3 gy-4 g-lg-5 align-items-start">
+    <div class="row gx-3 gy-4 g-lg-5 mx-0 align-items-start">
       <div class="col-lg-7">
         <span class="badge text-bg-primary mb-3">Hizmet Detayı</span>
         <h1 class="display-5 fw-bold">${escapeHtml(service.title)}</h1>

@@ -32,12 +32,12 @@
           </li>
           <li class="nav-item dropdown">
             <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Birimlerimiz</button>
-            <ul class="dropdown-menu">
+            <ul class="dropdown-menu" data-department-menu>
               <li><a class="dropdown-item" href="birimler.html">Tüm Birimler</a></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="birimler.html#yazilim">Yazılım Geliştirme</a></li>
-              <li><a class="dropdown-item" href="birimler.html#tasarim">UI/UX Tasarım</a></li>
-              <li><a class="dropdown-item" href="birimler.html#pazarlama">Dijital Pazarlama</a></li>
+              <li><a class="dropdown-item" href="birim-detay.html?slug=yazilim">Yazılım Geliştirme</a></li>
+              <li><a class="dropdown-item" href="birim-detay.html?slug=tasarim">UI/UX Tasarım</a></li>
+              <li><a class="dropdown-item" href="birim-detay.html?slug=pazarlama">Dijital Pazarlama</a></li>
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link" href="duyurular.html">Duyurular</a></li>
@@ -53,8 +53,8 @@
         <div class="row align-items-center gy-4 gx-lg-5">
           <div class="col-lg-6">
             <span class="agency-dark-label mb-3">Dijital Ajans & Yazılım Çözümleri</span>
-            <h1 class="display-4 fw-bold">Fikirleri güçlü dijital ürünlere dönüştürüyoruz.</h1>
-            <p class="lead agency-hero-copy mt-3">Web tasarımı, mobil uygulamalar ve kurumsal yazılım çözümleriyle markaların dijital dönüşümünü destekliyoruz.</p>
+            <h1 data-page-content="home-title" class="display-4 fw-bold">Fikirleri güçlü dijital ürünlere dönüştürüyoruz.</h1>
+            <p data-page-content="home-summary" class="lead agency-hero-copy mt-3">Web tasarımı, mobil uygulamalar ve kurumsal yazılım çözümleriyle markaların dijital dönüşümünü destekliyoruz.</p>
             <div class="d-flex flex-wrap gap-2 mt-4">
               <a class="btn btn-primary btn-lg" href="#hizmetler">Hizmetleri İncele</a>
               <a class="btn btn-outline-light btn-lg" href="iletisim.html">İletişime Geç</a>
@@ -68,11 +68,11 @@
         <dl class="agency-metrics mt-4 mt-lg-5 mb-0" aria-label="NovaSoft Ajans istatistikleri">
           <div class="agency-metric rounded-3 p-3 d-flex flex-column">
             <dt class="small fw-normal order-1">Tamamlanan Proje</dt>
-            <dd class="h2 fw-bold mb-1" data-home-statistic="projects">120+</dd>
+            <dd class="h2 fw-bold mb-1" data-home-statistic="projects">124</dd>
           </div>
           <div class="agency-metric rounded-3 p-3 d-flex flex-column">
             <dt class="small fw-normal order-1">Kurumsal Müşteri</dt>
-            <dd class="h2 fw-bold mb-1" data-home-statistic="clients">65+</dd>
+            <dd class="h2 fw-bold mb-1" data-home-statistic="clients">68</dd>
           </div>
           <div class="agency-metric rounded-3 p-3 d-flex flex-column">
             <dt class="small fw-normal order-1">Yıllık Deneyim</dt>
@@ -120,6 +120,42 @@
       </div>
     </section>
 
+    <section class="agency-section agency-soft-section"><div class="container"><span class="agency-section-label fw-semibold">ÇALIŞMA SÜRECİMİZ</span><h2 data-page-content="home-process-title" class="display-6 fw-bold mt-2 mb-4">Açık iletişim, görünür ilerleme.</h2><div class="row g-4">
+      <div class="col-md-4">
+        <article class="card agency-process-card h-100"><div class="card-body p-4">
+          <span class="agency-step agency-process-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>
+            </svg>
+          </span>
+          <h3 data-page-content="home-process-1-title" class="h4 mt-3">Birlikte keşfederiz</h3>
+          <p data-page-content="home-process-1-description" class="text-secondary mb-0">İhtiyaçları ve öncelikleri birlikte belirler, kapsamı netleştiririz. Kullanıcı beklentileri ile iş hedeflerini ortak bir proje planında buluştururuz.</p>
+        </div></article>
+      </div>
+      <div class="col-md-4">
+        <article class="card agency-process-card h-100"><div class="card-body p-4">
+          <span class="agency-step agency-process-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14"/>
+            </svg>
+          </span>
+          <h3 data-page-content="home-process-2-title" class="h4 mt-3">Görerek geliştiririz</h3>
+          <p data-page-content="home-process-2-description" class="text-secondary mb-0">Fikirleri önce test edilebilir tasarımlara, ardından çalışan ürünlere dönüştürürüz. Düzenli geri bildirimle kararları erken aşamada doğrularız.</p>
+        </div></article>
+      </div>
+      <div class="col-md-4">
+        <article class="card agency-process-card h-100"><div class="card-body p-4">
+          <span class="agency-step agency-process-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 5 6v5c0 4.5 3 7.1 7 10 4-2.9 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <h3 data-page-content="home-process-3-title" class="h4 mt-3">Sürekliliği gözetiriz</h3>
+          <p data-page-content="home-process-3-description" class="text-secondary mb-0">Test, dokümantasyon ve bakım ihtiyaçlarını geliştirme sürecinin parçası sayarız. Ürünün yayından sonra da yönetilebilir olmasını hedefleriz.</p>
+        </div></article>
+      </div>
+    </div></div></section>
+
     <section class="agency-section agency-callout-section">
       <div class="container">
         <div class="agency-home-callout rounded-4 p-4 p-lg-5">
@@ -154,8 +190,7 @@
             <p class="mb-0"><a class="text-white-50 text-break" data-contact-field="email">[E-posta]</a></p>
           </address>
           <ul class="list-unstyled d-flex flex-wrap gap-2 small mb-0" aria-label="Sosyal medya">
-            <li><a class="text-white-50" data-social-profile="linkedin" aria-disabled="true">LinkedIn</a></li>
-            <li><a class="text-white-50" data-social-profile="instagram" aria-disabled="true">Instagram</a></li>
+            <li><a class="text-white-50" data-social-profile="linkedin" aria-disabled="true">Tasarımcının LinkedIn profili</a></li>
             <li><a class="text-white-50" data-social-profile="github" aria-disabled="true">GitHub</a></li>
           </ul>
         </div>

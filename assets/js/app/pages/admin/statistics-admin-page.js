@@ -9,7 +9,7 @@ const sections = [
       { label: 'Tamamlanan proje (otomatik)', value: metrics.projects, readOnly: true },
       { label: 'Kurumsal müşteri', value: metrics.clients },
       { label: 'Deneyim (yıl)', value: metrics.experience },
-      { label: 'Müşteri memnuniyeti (%) (otomatik)', value: averageSatisfaction, max: 100, readOnly: true }
+      { label: 'Müşteri memnuniyeti (%) (otomatik)', value: Number(averageSatisfaction.toFixed(1)), max: 100, readOnly: true }
     ]
   },
   { title: 'Yıllık proje verileri', rows: completedProjects },
@@ -29,7 +29,7 @@ form.querySelector('[data-statistics-fields]').innerHTML = sections.map(({ title
             <label class="col-sm-7 col-form-label" for="metric-${section}-${index}">${escapeHtml(label)}</label>
             <div class="col-sm-5">
               <input class="form-control" id="metric-${section}-${index}" type="number" required ${readOnly ? 'readonly' : ''}
-                min="0" step="1" value="${value}" ${max ? `max="${max}"` : ''}>
+                min="0" step="${readOnly ? 'any' : 1}" value="${value}" ${max ? `max="${max}"` : ''}>
             </div>
           </div>`).join('')}
       </div>
@@ -37,62 +37,37 @@ form.querySelector('[data-statistics-fields]').innerHTML = sections.map(({ title
   </section>`).join('');
 
 const input = (section, index) => Number(form.querySelector(`#metric-${section}-${index}`).value);
-const originalYears = completedProjects.map(item => item.value);
-const originalBreakdown = serviceBreakdown.map(item => item.value);
-const rebalance = (values, target) => {
-  const total = values.reduce((sum, value) => sum + value, 0);
-  if (!total) return values.map((_, index) => index === values.length - 1 ? target : 0);
-  let assigned = 0;
-  return values.map((value, index) => {
-    const next = index === values.length - 1 ? target - assigned :
-      Math.min(target - assigned, Math.round(value / total * target));
-    assigned += next;
-    return next;
-  });
-};
+const total = values => values.reduce((sum, value) => sum + value, 0);
 const updateDerived = () => {
-  form.querySelector('#metric-0-0').value = completedProjects.reduce((sum, _, index) => sum + input(1, index), 0);
-  form.querySelector('#metric-0-3').value = Number((satisfaction.reduce((sum, _, index) => sum + input(3, index), 0) / satisfaction.length).toFixed(1));
+  form.querySelector('#metric-0-0').value = total(completedProjects.map((_, index) => input(1, index)));
+  const average = total(satisfaction.map((_, index) => input(3, index))) / satisfaction.length;
+  form.querySelector('#metric-0-3').value = Number(average.toFixed(1));
 };
 form.addEventListener('submit', event => {
   event.preventDefault();
-  let yearly = completedProjects.map((_, index) => input(1, index));
-  let breakdown = serviceBreakdown.map((_, index) => input(2, index));
-  if (yearly.some(value => !Number.isSafeInteger(value)) ||
-      breakdown.some(value => !Number.isSafeInteger(value))) {
+  const yearly = completedProjects.map((_, index) => input(1, index));
+  const breakdown = serviceBreakdown.map((_, index) => input(2, index));
+  const clients = input(0, 1);
+  const experience = input(0, 2);
+  const yearlyTotal = total(yearly);
+  const breakdownTotal = total(breakdown);
+  if (![clients, experience, ...yearly, ...breakdown, yearlyTotal, breakdownTotal].every(Number.isSafeInteger)) {
     status.textContent = 'Geçerli tam sayı değerleri girin.';
     return;
   }
-  const yearlyTotal = yearly.reduce((sum, value) => sum + value, 0);
-  const breakdownTotal = breakdown.reduce((sum, value) => sum + value, 0);
-  let balanced = false;
   if (yearlyTotal !== breakdownTotal) {
-    if (breakdown.every((value, index) => value === originalBreakdown[index])) {
-      breakdown = rebalance(breakdown, yearlyTotal);
-      balanced = true;
-    } else if (yearly.every((value, index) => value === originalYears[index])) {
-      yearly = rebalance(yearly, breakdownTotal);
-      balanced = true;
-    } else {
-      status.textContent = 'Yıllık projeler ile hizmet dağılımı toplamı eşit olmalıdır.';
-      return;
-    }
+    status.textContent = `Yıllık proje toplamı (${yearlyTotal}) ile hizmet dağılımı toplamı (${breakdownTotal}) eşit olmalıdır.`;
+    return;
   }
   try {
     new LocalStorageAdapter().set('statistics', {
-      clients: input(0, 1), experience: input(0, 2), completedProjects: yearly,
+      clients, experience, completedProjects: yearly,
       serviceBreakdown: breakdown,
       satisfaction: satisfaction.map((_, index) => input(3, index))
     });
-    yearly.forEach((value, index) => { form.querySelector(`#metric-1-${index}`).value = value; });
-    breakdown.forEach((value, index) => { form.querySelector(`#metric-2-${index}`).value = value; });
-    originalYears.splice(0, originalYears.length, ...yearly);
-    originalBreakdown.splice(0, originalBreakdown.length, ...breakdown);
     updateDerived();
     for (const field of form.querySelectorAll('input')) field.defaultValue = field.value;
-    status.textContent = balanced
-      ? 'İstatistikler kaydedildi. Proje dağılımları yeni toplama uyarlandı.'
-      : 'İstatistikler kaydedildi.';
+    status.textContent = 'İstatistikler kaydedildi.';
   } catch {
     status.textContent = 'İstatistikler kaydedilemedi. Tarayıcı depolama alanını kontrol edin.';
   }

@@ -1,45 +1,54 @@
 import { siteContact } from '../core/site-contact.js';
-import { LocalStorageAdapter } from '../core/local-storage-adapter.js';
+import { pageContent, parseLabeledLines } from '../core/page-content.js';
 
-const content = new LocalStorageAdapter().get('pageContent', {}) ?? {};
-const setText = (selector, value) => {
-  if (value && document.querySelector(selector)) document.querySelector(selector).textContent = value;
-};
-const setParagraphs = (selector, value) => {
-  const container = typeof selector === 'string' ? document.querySelector(selector) : selector;
-  if (!container || !value) return;
+for (const element of document.querySelectorAll('[data-page-content]')) {
+  element.textContent = pageContent[element.dataset.pageContent];
+}
+const footerDescription = document.querySelector('footer .col-lg-5 p');
+if (footerDescription) footerDescription.textContent = pageContent['footer-description'];
+
+for (const container of document.querySelectorAll('[data-page-paragraphs]')) {
   const paragraphs = container.querySelectorAll('p');
-  const parts = value.split(/\n\s*\n/).map(part => part.trim()).filter(Boolean);
+  const parts = pageContent[container.dataset.pageParagraphs].split(/\n\s*\n/).map(part => part.trim()).filter(Boolean);
   parts.forEach((part, index) => {
-    if (paragraphs[index]) paragraphs[index].textContent = part;
-    else {
-      const paragraph = document.createElement('p');
-      paragraph.className = 'text-secondary mb-0';
-      paragraph.textContent = part;
+    const paragraph = paragraphs[index] ?? document.createElement('p');
+    paragraph.textContent = part;
+    if (!paragraphs[index]) {
+      paragraph.className = 'text-secondary mb-3';
       container.append(paragraph);
     }
   });
   paragraphs.forEach((paragraph, index) => { paragraph.hidden = index >= parts.length; });
-};
-setText('footer .col-lg-5 p', content['footer-description']);
-
-if (location.pathname.endsWith('/hakkimizda.html')) {
-  setText('.agency-page-header h1', content['about-title']);
-  setText('.agency-page-header p', content['about-summary']);
-  setParagraphs('.agency-section .col-lg-7', content['about-content']);
 }
-if (location.pathname.endsWith('/misyon-vizyon.html')) {
-  const cards = document.querySelectorAll('.agency-section article.agency-content-panel');
-  if (cards[0]) setParagraphs(cards[0].querySelector('.card-body'), content.mission);
-  if (cards[1]) setParagraphs(cards[1].querySelector('.card-body'), content.vision);
-  if (content.values) {
-    const valueCards = document.querySelectorAll('.agency-soft-section article.agency-content-panel');
-    content.values.split('\n').map(line => line.split('|').map(part => part.trim())).forEach(([title, description], index) => {
-      if (!valueCards[index] || !title || !description) return;
-      valueCards[index].querySelector('h3').textContent = title;
-      valueCards[index].querySelector('p').textContent = description;
-    });
-  }
+
+for (const list of document.querySelectorAll('[data-page-list]')) {
+  const lines = pageContent[list.dataset.pageList].split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  list.replaceChildren(...lines.map(line => {
+    const item = document.createElement('li');
+    item.textContent = line;
+    return item;
+  }));
+}
+
+for (const list of document.querySelectorAll('[data-page-labeled-list]')) {
+  const values = parseLabeledLines(pageContent[list.dataset.pageLabeledList]).filter(([title, text]) => title && text);
+  if (!values.length) continue;
+  list.replaceChildren(...values.map(([title, text]) => {
+    const item = document.createElement('li');
+    const label = document.createElement('strong');
+    label.textContent = title + ':';
+    item.append(label, ' ' + text);
+    return item;
+  }));
+}
+
+const valueCards = document.querySelectorAll('[data-page-value-cards] article');
+if (valueCards.length) {
+  parseLabeledLines(pageContent.values).forEach(([title, description], index) => {
+    if (!valueCards[index] || !title || !description) return;
+    valueCards[index].querySelector('h3').textContent = title;
+    valueCards[index].querySelector('p').textContent = description;
+  });
 }
 
 for (const element of document.querySelectorAll('[data-contact-field]')) {

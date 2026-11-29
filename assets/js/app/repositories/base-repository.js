@@ -1,4 +1,6 @@
 export class BaseRepository {
+  #initialRows = [];
+
   constructor(storage, collectionName, ModelClass) {
     if (!storage) throw new Error('storage bağımlılığı zorunludur.');
     if (!collectionName) throw new Error('collectionName zorunludur.');
@@ -9,8 +11,12 @@ export class BaseRepository {
     this.ModelClass = ModelClass;
   }
 
-  getAll() {
-    const rows = this.storage.get(this.collectionName, []);
+  getAll(options) {
+    let rows = this.storage.get(this.collectionName, this.#initialRows, options);
+    if (!Array.isArray(rows)) {
+      if (options?.strict) throw new Error('Kayıtlar okunamadı. Tarayıcı depolama alanını kontrol edin.');
+      rows = this.#initialRows;
+    }
     return rows.map(row => new this.ModelClass(row));
   }
 
@@ -19,7 +25,7 @@ export class BaseRepository {
   }
 
   save(entity) {
-    const rows = this.getAll();
+    const rows = this.getAll({ strict: true });
     const index = rows.findIndex(item => String(item.id) === String(entity.id));
 
     if (index >= 0) rows[index] = entity;
@@ -30,15 +36,19 @@ export class BaseRepository {
   }
 
   delete(id) {
-    const rows = this.getAll();
+    const rows = this.getAll({ strict: true });
     const next = rows.filter(item => String(item.id) !== String(id));
+    if (next.length === rows.length) return false;
     this.storage.set(this.collectionName, next);
-    return next.length !== rows.length;
+    return true;
   }
 
   seed(items) {
-    if (!this.storage.has(this.collectionName)) {
-      this.storage.set(this.collectionName, items);
+    this.#initialRows = items;
+    try {
+      if (!this.storage.has(this.collectionName)) this.storage.set(this.collectionName, items);
+    } catch {
+      // Depolama kapalı veya doluysa ziyaretçi sayfaları başlangıç verileriyle açılır.
     }
   }
 }

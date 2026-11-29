@@ -9,19 +9,22 @@ export class LocalStorageAdapter {
     return `${this.prefix}:${name}`;
   }
 
-  get(name, fallback = null) {
-    const raw = localStorage.getItem(this.#key(name));
-    if (raw === null) return fallback;
-
+  get(name, fallback = null, { strict = false } = {}) {
     try {
-      return JSON.parse(raw);
-    } catch {
+      const raw = localStorage.getItem(this.#key(name));
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (error) {
+      if (strict) throw new Error('Kayıtlar okunamadı. Tarayıcı depolama alanını kontrol edin.', { cause: error });
       return fallback;
     }
   }
 
   set(name, value) {
-    localStorage.setItem(this.#key(name), JSON.stringify(value));
+    try {
+      localStorage.setItem(this.#key(name), JSON.stringify(value));
+    } catch (error) {
+      throw new Error('Kayıtlar yazılamadı. Tarayıcı depolama alanını kontrol edin.', { cause: error });
+    }
   }
 
   has(name) {

@@ -14,6 +14,10 @@ body {
   font-family: Outfit, system-ui, sans-serif;
 }
 
+#main-content {
+  --bs-secondary-rgb: 104, 113, 122;
+}
+
 .agency-soft-section {
   background: linear-gradient(135deg, var(--agency-paper), #f1f4fa);
 }
@@ -229,6 +233,10 @@ body {
   .agency-metrics {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
+  }
+
+  [data-service-detail] > .row.mx-0 {
+    margin-inline: calc(var(--bs-gutter-x) * -.5) !important;
   }
 }
 

@@ -35,7 +35,7 @@ if (form && status) {
       data.get('message').trim().replace(/\r?\n/g, '\r\n')
     ].join('\r\n');
     try {
-      storage.set('feedback', [...storage.get('feedback', []), {
+      storage.set('feedback', [...storage.get('feedback', [], { strict: true }), {
         fullName: data.get('fullName').trim(), email: data.get('email').trim(),
         subject, message: data.get('message').trim(), recipient, body,
         createdAt: new Date().toISOString()

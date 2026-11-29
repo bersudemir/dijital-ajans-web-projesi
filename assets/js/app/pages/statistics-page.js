@@ -57,8 +57,8 @@ function plotChart(target, entries, { id, title, ticks, format = String, line = 
 function renderBreakdown(target) {
   const breakdownTotal = serviceBreakdown.reduce((sum, item) => sum + item.value, 0);
   let offset = 0;
-  const segments = serviceBreakdown.map(({ value, color }) => {
-    const share = breakdownTotal ? value / breakdownTotal * 100 : 0;
+  const segments = serviceBreakdown.filter(item => item.value > 0).map(({ value, color }) => {
+    const share = value / breakdownTotal * 100;
     const angle = (offset + share / 2) / 100 * 2 * Math.PI - Math.PI / 2;
     const segment = `
       <circle cx="90" cy="90" r="64" pathLength="100" fill="none" stroke="${color}" stroke-width="32"
@@ -71,6 +71,7 @@ function renderBreakdown(target) {
 
   target.innerHTML = `
     <svg class="agency-chart-donut d-block mx-auto mb-3" viewBox="0 0 180 180" aria-hidden="true">
+      ${segments.length ? '' : '<circle cx="90" cy="90" r="64" fill="none" stroke="var(--bs-border-color)" stroke-width="32" />'}
       ${segments.map(item => item.segment).join('')}
       <g text-anchor="middle">
         ${segments.map(item => item.label).join('')}
@@ -97,7 +98,7 @@ plotChart(document.querySelector('[data-project-chart]'), completedProjects, {
   title: 'Yıllara göre tamamlanan projeler',
   ticks: (() => {
     const max = Math.max(...completedProjects.map(item => item.value), 1);
-    const step = max <= 5 ? 1 : Math.ceil(max / 4 / 5) * 5;
+    const step = max <= 4 ? 1 : Math.ceil(max / 4 / 5) * 5;
     return [0, step, step * 2, step * 3, step * 4];
   })()
 });

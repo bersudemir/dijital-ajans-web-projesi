@@ -51,7 +51,7 @@ form.addEventListener('submit', event => {
   ].join('\r\n');
 
   try {
-    storage.set('quotes', [...storage.get('quotes', []), {
+    storage.set('quotes', [...storage.get('quotes', [], { strict: true }), {
       fullName: name.value.trim(), email: email.value.trim(), service: service.slug,
       description: description.value.trim(), recipient, subject, body,
       createdAt: new Date().toISOString()

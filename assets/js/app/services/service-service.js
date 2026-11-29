@@ -1,4 +1,5 @@
 import { Service } from '../models/service.js';
+import { createSlug } from '../core/formatters.js';
 import { resolveServiceImage } from '../core/service-images.js';
 
 export class ServiceService {
@@ -25,8 +26,7 @@ export class ServiceService {
     if (id && !previous) throw new Error('Bu hizmet artık mevcut değil.');
 
     title = title.trim();
-    const slug = previous?.slug ?? title.toLocaleLowerCase('tr-TR').replaceAll('ı', 'i')
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const slug = previous?.slug ?? createSlug(title);
     description = description.trim();
     if (!title || !description) throw new Error('Hizmet adı ve açıklaması zorunludur.');
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {

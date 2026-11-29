@@ -61,7 +61,7 @@ mountEditor({
         active: fields.active.checked, files
       });
     } catch (error) {
-      if (error.name === 'QuotaExceededError') throw new Error('Tarayıcı depolama sınırı aşıldı. Daha küçük dosya seçin.');
+      if (error.cause?.name === 'QuotaExceededError') throw new Error('Tarayıcı depolama sınırı aşıldı. Daha küçük dosya seçin.');
       throw error;
     }
     return id ? 'Duyuru güncellendi.' : 'Duyuru eklendi.';

@@ -20,7 +20,7 @@ Orijinal `assets/css/app.css` ve `LICENSE` dosyaları korunmuş, lacivert, indig
 
 | Sayfa | İçerik |
 | --- | --- |
-| [Ana Sayfa](index.html) | 5 saniyede ilerleyen 3 hizmet slider'ı, 5 duyuru ve genel göstergeler |
+| [Ana Sayfa](index.html) | 5 saniyede ilerleyen, başlangıçta üç hizmet içeren slider, beş duyuru ve genel göstergeler |
 | [Hakkımızda](hakkimizda.html) | Kurumsal tanıtım, çalışma yaklaşımı ve uzmanlık alanları |
 | [Misyon-Vizyon](misyon-vizyon.html) | Ajansın amacı, hedefleri ve temel değerleri |
 | [Hizmetler](hizmetler.html) | Aktif hizmetler, görseller, kapsam ve başlangıç ücretleri; [hizmet detayı](hizmet-detay.html?slug=web-tasarim-gelistirme) |
@@ -44,10 +44,10 @@ Diğer ekran görüntüleri: [Hizmet detayı](docs/screenshots/hizmet-detayi.png
 | Hizmetler | Hizmet ekleme, düzenleme, silme, aktiflik ve yerel SVG seçimi |
 | Duyurular | Başlık, özet, içerik, tarih, aktiflik ve dosya eklerini yönetme |
 | Birimler | Birim adı, açıklaması, görevleri ve uzmanlıklarını yönetme |
-| Sayfa İçerikleri | Ana sayfa, Hakkımızda, misyon-vizyon, iletişim ve footer metinlerini düzenleme |
+| Sayfa İçerikleri | Ana sayfa, Hakkımızda, misyon-vizyon, iletişim ve footer içeriklerini düzenleme |
 | İstatistikler | Proje, müşteri, deneyim ve memnuniyet değerlerini düzenleme |
 
-Duyurulara PDF, Word ve resim dosyaları eklenebilir (dosya başına en fazla 256 KB). Kaydedilen ekler ziyaretçi sayfalarından indirilebilir. Yönetim panelindeki değişiklikler aynı tarayıcıda ziyaretçi sayfaları yeniden açıldığında veya yenilendiğinde görünür.
+Duyurulara PDF, Word ve resim dosyaları eklenebilir (dosya başına en fazla 256 KB). Dosya içeriğiyle kaydedilen ekler ziyaretçi sayfalarından indirilebilir. Yalnızca dosya adı saklanan eski kayıtlar indirilemez. Yönetim panelindeki değişiklikler aynı tarayıcıda ziyaretçi sayfaları yeniden açıldığında veya yenilendiğinde görünür.
 
 ## Kullanıcı akışı
 
@@ -84,7 +84,7 @@ Hizmet ve duyuru işlemlerinde model sınıfları kayıtların alanlarını tan�
 
 ```mermaid
 flowchart LR
-    P[Sayfa modülleri] --> S[Service]
+    P[Hizmet ve duyuru sayfaları] --> S[Service]
     S --> R[Repository]
     R --> A[LocalStorageAdapter]
     C[Birimler ve diğer içerikler] --> A
@@ -133,11 +133,17 @@ NovaSoft Ajans, hizmet fiyatları, istatistikler ve iletişim bilgileri eğitim 
 - İçerikler ve form kayıtları yalnızca kullanılan tarayıcıda saklanır; başka cihazlara aktarılmaz.
 - Formlar e-posta için alıcı, konu ve mesajı hazırlar ancak gerçek e-posta göndermez. Demo giriş gerçek kimlik doğrulama sağlamaz.
 - Duyuru ekleri tarayıcı depolama kotasına, Bootstrap JavaScript paketi ve Google Haritalar internet bağlantısına bağlıdır.
-- Temiz başlangıç verileriyle deneme yapmak için ayrı bir gizli tarayıcı oturumu açılabilir.
+- Temiz başlangıç verileriyle deneme yapmak için tüm gizli pencereler kapatılarak yeni bir gizli tarayıcı oturumu açılabilir.
 
 ## Kontroller
 
-Kaynak kod incelemesinde 17 HTML ve 38 JavaScript dosyası belirlenmiş, 291 yerel HTML dosya başvurusunda eksik hedef bulunmamıştır. Responsive yerleşim için viewport, Bootstrap grid, mobil menü ve CSS medya sorguları kullanılmıştır. GitHub Pages dağıtımı başarılıdır. Canlı tarayıcı kabul testleri ayrıca doğrulanmalıdır.
+Kaynak kod incelemesinde 17 HTML ve 38 JavaScript dosyası belirlenmiş, 291 yerel HTML dosya başvurusunda eksik hedef bulunmamıştır.
+
+Canlı kullanım kontrollerinde dosya indirme, uyuşmayan istatistik toplamlarının reddedilmesi, klavye ile navigasyon, modal kapatma ve görünür klavye odağı test edilmiştir.
+
+Responsive tasarım için Bootstrap grid sistemi, viewport ayarları ve CSS medya sorguları kullanılmıştır. CSS üzerinden incelenen altı temel renk çiftinin kontrast oranları, normal metinler için hedeflenen 4,5:1 değerini karşılamaktadır.
+
+Proje GitHub Pages üzerinden başarıyla yayımlanmıştır.
 
 ## Lisans
 

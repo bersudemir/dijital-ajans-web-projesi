@@ -1,9 +1,8 @@
 # NovaSoft Ajans
 
-Kocaeli Üniversitesi Teknoloji Fakültesi, Bilişim Sistemleri Mühendisliği Bölümü, TBL303 Web Tasarımı dersi kapsamında hazırlanan kurgusal bir dijital ajans web sitesidir. Projenin amacı, hazır bir responsive şablonu sektöre uygun bir ziyaretçi arayüzü ve içerik yönetim paneliyle özelleştirmektir.
+Kocaeli Üniversitesi Teknoloji Fakültesi, Bilişim Sistemleri Mühendisliği Bölümü, Web Tasarımı dersi kapsamında hazırlanan kurgusal bir dijital ajans web sitesidir. Projenin amacı, hazır bir responsive şablonu sektöre uygun bir ziyaretçi arayüzü ve içerik yönetim paneliyle özelleştirmektir.
 
 **Öğrenci:** Bersu Demir – 241307014  
-**Dönem:** 2026–2027 Güz
 
 - [Canlı site](https://bersudemir.github.io/dijital-ajans-web-projesi/)
 - [Yönetim paneli](https://bersudemir.github.io/dijital-ajans-web-projesi/admin/giris.html)

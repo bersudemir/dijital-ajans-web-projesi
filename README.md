@@ -136,8 +136,6 @@ NovaSoft Ajans, hizmet fiyatları, istatistikler ve iletişim bilgileri eğitim 
 
 ## Kontroller
 
-Kaynak kod incelemesinde 17 HTML ve 38 JavaScript dosyası belirlenmiş, 291 yerel HTML dosya başvurusunda eksik hedef bulunmamıştır.
-
 Canlı kullanım kontrollerinde dosya indirme, uyuşmayan istatistik toplamlarının reddedilmesi, klavye ile navigasyon, modal kapatma ve görünür klavye odağı test edilmiştir.
 
 Responsive tasarım için Bootstrap grid sistemi, viewport ayarları ve CSS medya sorguları kullanılmıştır. CSS üzerinden incelenen altı temel renk çiftinin kontrast oranları, normal metinler için hedeflenen 4,5:1 değerini karşılamaktadır.
